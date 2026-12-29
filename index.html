@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Vice Coast — Neon Drive</title>
+  <style>
+    :html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111d;font-family:Arial,sans-serif;touch-action:none}
+    canvas{display:block}
+    #hud{position:fixed;inset:0;pointer-events:none;color:white;text-shadow:0 2px 4px #000}
+    #brand{position:absolute;top:20px;left:24px;font-weight:900;font-style:italic;font-size:24px;letter-spacing:-1px}
+    #brand b{color:#ffcf3a}
+    #mission{position:absolute;top:56px;left:24px;width:310px;padding:12px 14px;border-left:3px solid #ffd43b;background:linear-gradient(90deg,rgba(5,12,26,.82),rgba(5,12,26,.2));font-size:13px}
+    #mission strong{display:block;color:#ffd43b;text-transform:uppercase;margin-bottom:5px}
+    #speed{position:absolute;right:28px;bottom:30px;text-align:right}
+    #speed strong{font-size:54px;font-style:italic;line-height:.9}
+    #speed span{font-size:14px;color:#bde8ff}
+    #wanted{position:absolute;right:28px;top:20px;font-size:24px;color:#ffcc33}
+    #prompt{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);padding:9px 15px;border-radius:6px;background:rgba(4,10,20,.84);font-size:14px;display:none}
+    #controls{position:absolute;left:18px;bottom:18px;display:flex;gap:8px;pointer-events:auto}
+    .key{width:38px;height:38px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(6,14,28,.75);display:flex;align-items:center;justify-content:center;font-weight:bold}
+    #touch{position:absolute;inset:0;display:none}
+    .touchbtn{position:absolute;width:72px;height:72px;border:2px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.12);pointer-events:auto}
+    #left{left:18px;bottom:22px}#right{left:100px;bottom:22px}#gas{right:18px;bottom:22px}#brake{right:100px;bottom:22px}
+    #start{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;color:white;background:linear-gradient(135deg,#07111d,#173c50);transition:.35s}
+    #start.hide{opacity:0;pointer-events:none}
+    #panel{max-width:520px;padding:30px}
+    #panel h1{font-size:56px;line-height:.86;margin:0 0 14px;font-style:italic;letter-spacing:-3px}
+    #panel h1 span{color:#ffc928}
+    #panel p{color:#bdced8;margin-bottom:24px}
+    #play{border:0;border-radius:5px;padding:14px 34px;background:#ffc928;color:#07111d;font-weight:900;font-size:16px;cursor:pointer}
+    @media(max-width:700px),(pointer:coarse){#controls{display:none}#touch{display:block}#mission{left:12px;top:48px;width:260px;font-size:11px}#brand{left:12px;top:12px;font-size:20px}#wanted{right:12px;top:12px}#speed{right:14px;bottom:108px}#speed strong{font-size:38px}}
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <div id="brand">VICE <b>COAST</b></div>
+    <div id="mission"><strong>Coast Run</strong><span id="task">Find the lime marker</span></div>
+    <div id="wanted">★ <span id="stars">00000</span></div>
+    <div id="speed"><strong id="mph">000</strong><br><span>KM/H</span></div>
+    <div id="prompt">Press E to enter</div>
+    <div id="controls"><div class="key">W</div><div class="key">A</div><div class="key">S</div><div class="key">D</div></div>
+    <div id="touch"><div id="left" class="touchbtn"></div><div id="right" class="touchbtn"></div><div id="brake" class="touchbtn"></div><div id="gas" class="touchbtn"></div></div>
+  </div>
+  <div id="start"><div id="panel"><h1>VICE <span>COAST</span></h1><p>A tiny open-world coastal arcade drive.</p><button id="play">START ENGINE</button></div></div>
+<script src="game.js"></script>
+</body>
+</html>
